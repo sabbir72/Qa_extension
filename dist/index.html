@@ -1,11 +1,76 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>VeriPulse QA Studio</title></head>
-<body style="font-family:system-ui,sans-serif;padding:24px;max-width:640px;margin:auto;">
-  <h1>VeriPulse — Build Instructions</h1>
-  <p>This archive includes all Manifest V3 extension core files (<code>manifest.json</code>, <code>background.js</code>, <code>content.js</code>, <code>popup.html</code>, <code>popup.js</code>, and <code>icons/*</code>).</p>
-  <p>To compile the full React Studio into <code>dist/</code> for Chrome:</p>
-  <pre style="background:#0f172a;color:#f8fafc;padding:12px;border-radius:8px;">npm install && npm run build</pre>
-  <p>Then open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, and click <strong>Load unpacked</strong> selecting the generated <code>dist/</code> folder.</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriPulse QA Studio</title>
+  <style>:root{--bg:#eef3f8;--panel:#fff;--text:#172033;--muted:#718096;--line:#dde5ef;--blue:#2463eb;--teal:#0d9488;--orange:#ea580c;--danger:#e11d48;--nav:#111827}*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.shell{grid-template-columns:220px 1fr;min-height:100vh;display:grid}aside{background:var(--nav);color:#dbe4f0;flex-direction:column;padding:20px 14px;display:flex}.brand{border-bottom:1px solid #263244;align-items:center;gap:10px;padding:0 8px 20px;display:flex}.brand img{border-radius:8px;width:34px;height:34px}.brand strong{color:#fff;font-size:15px;display:block}.brand span{color:#9aa9bd;font-size:10px}nav{flex-direction:column;gap:5px;margin-top:18px;display:flex}nav button{color:#aeb9c9;text-align:left;cursor:pointer;background:0 0;border:0;border-radius:8px;padding:10px 12px;font-weight:700}nav button.active,nav button:hover{color:#fff;background:#263244}main{min-width:0}header{background:var(--panel);border-bottom:1px solid var(--line);z-index:5;justify-content:space-between;align-items:center;height:68px;padding:0 28px;display:flex;position:sticky;top:0}header h1{margin:0;font-size:18px}.header-actions{align-items:center;gap:8px;display:flex}.pill{color:#08766d;background:#dff7f3;border:1px solid #b8ebe3;border-radius:999px;padding:6px 9px;font-size:11px}.content{max-width:1440px;margin:auto;padding:24px 28px 40px}.view{display:none}.view.active{display:block}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px;display:grid}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #1e293b0a}.stat{padding:16px}.stat-label{color:var(--muted);text-transform:uppercase;font-size:11px;font-weight:800}.stat-value{margin-top:8px;font-size:24px;font-weight:800}.stat-note{color:var(--muted);margin-top:4px;font-size:11px}.grid{grid-template-columns:minmax(0,1.55fr) minmax(280px,.45fr);gap:16px;display:grid}.panel-head{border-bottom:1px solid var(--line);justify-content:space-between;align-items:center;padding:15px 18px;display:flex}.panel-head h2{margin:0;font-size:14px}.panel-body{padding:18px}button.action{border:1px solid var(--line);color:var(--text);cursor:pointer;background:#fff;border-radius:8px;padding:8px 11px;font-weight:800}button.action.primary{background:var(--blue);border-color:var(--blue);color:#fff}button.action.danger{background:var(--danger);border-color:var(--danger);color:#fff}table{border-collapse:collapse;width:100%;font-size:12px}th{color:var(--muted);text-align:left;border-bottom:1px solid var(--line);background:#f8fafc;padding:9px 10px}td{border-bottom:1px solid #edf1f6;padding:10px}.empty{min-height:180px;color:var(--muted);text-align:center;flex-direction:column;justify-content:center;align-items:center;display:flex}.empty b{color:var(--text);margin-bottom:5px}.field{grid-template-columns:120px 1fr;align-items:center;gap:10px;margin-bottom:10px;display:grid}.field label{color:var(--muted);font-size:12px;font-weight:700}input{border:1px solid var(--line);width:100%;color:var(--text);background:#fff;border-radius:8px;padding:9px 10px}.progress{background:#edf1f6;border-radius:999px;height:8px;overflow:hidden}.progress span{background:linear-gradient(90deg,var(--blue),var(--teal));width:0%;height:100%;display:block}.activity{flex-direction:column;gap:10px;display:flex}.activity-item{border-bottom:1px solid #edf1f6;align-items:flex-start;gap:10px;padding-bottom:10px;font-size:12px;display:flex}.dot{background:var(--teal);border-radius:50%;flex:none;width:8px;height:8px;margin-top:4px}.muted{color:var(--muted)}@media (width<=900px){.shell{grid-template-columns:64px 1fr}aside{padding:14px 8px}.brand div,nav button span{display:none}.brand{justify-content:center;padding:0 0 16px}nav button{text-align:center}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><img src="/assets/icon128-BFZA0g-T.png" alt=""><div><strong>VeriPulse</strong><span>SQA Studio</span></div></div>
+      <nav>
+        <button class="active" data-view="overview"><span>Overview</span></button>
+        <button data-view="recording"><span>Journey Recording</span></button>
+        <button data-view="coverage"><span>Coverage Map</span></button>
+        <button data-view="inspector"><span>Element Inspector</span></button>
+        <button data-view="gps"><span>Fake GPS</span></button>
+        <button data-view="alerts"><span>Self Alerts</span></button>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <h1 id="page-title">Workspace Overview</h1>
+        <div class="header-actions"><span class="pill">Local-first</span><button class="action" id="theme-btn">Dark</button></div>
+      </header>
+      <div class="content">
+        <section class="view active" id="overview">
+          <div class="stats">
+            <div class="card stat"><div class="stat-label">Captured Steps</div><div class="stat-value" id="step-count">0</div><div class="stat-note">This recording session</div></div>
+            <div class="card stat"><div class="stat-label">Coverage Items</div><div class="stat-value" id="coverage-count">0</div><div class="stat-note">Interactive controls</div></div>
+            <div class="card stat"><div class="stat-label">Test Cases</div><div class="stat-value" id="test-count">0</div><div class="stat-note">Generated locally</div></div>
+            <div class="card stat"><div class="stat-label">Inspector</div><div class="stat-value" id="inspector-count">—</div><div class="stat-note">Last selected element</div></div>
+          </div>
+          <div class="grid">
+            <div class="card"><div class="panel-head"><h2>Journey Recording</h2><button class="action primary" id="record-btn">Start Recording</button></div><div id="steps-overview" class="panel-body"><div class="empty"><b>No steps captured yet</b><span>Start recording, then interact with the active webpage.</span></div></div></div>
+            <div class="card"><div class="panel-head"><h2>Recent Activity</h2></div><div class="panel-body activity" id="activity"><div class="activity-item"><span class="dot"></span><div><b>Workspace ready</b><br><span class="muted">No external data is collected</span></div></div></div></div>
+          </div>
+        </section>
+        <section class="view" id="recording"><div class="card"><div class="panel-head"><h2>Captured Journey</h2><div><button class="action" id="record-btn-2">Start Recording</button> <button class="action danger" id="clear-steps">Clear</button></div></div><div class="panel-body" id="recording-table"></div></div></section>
+        <section class="view" id="coverage"><div class="card"><div class="panel-head"><h2>Interactive Controls</h2><button class="action" id="scan-workspace">Scan Active Tab</button></div><div class="panel-body" id="coverage-body"><div class="empty"><b>No coverage scan available</b><span>Open a webpage and scan its controls.</span></div></div></div></section>
+        <section class="view" id="inspector"><div class="card"><div class="panel-head"><h2>Last Inspected Element</h2></div><div class="panel-body" id="inspector-body"><div class="empty"><b>No element selected</b><span>Use “Pick Element” in the popup.</span></div></div></div></section>
+        <section class="view" id="gps"><div class="card"><div class="panel-head"><h2>Geolocation Studio</h2><button class="action" id="gps-toggle">Enable GPS</button></div><div class="panel-body">
+          <div class="field"><label>Location label</label><input id="gps-label" value="Dhaka, Bangladesh"></div>
+          <div class="field"><label>Latitude</label><input id="gps-lat" type="number" value="23.8103" step="0.0001"></div>
+          <div class="field"><label>Longitude</label><input id="gps-lng" type="number" value="90.4125" step="0.0001"></div>
+          <div class="field"><label>Accuracy (m)</label><input id="gps-accuracy" type="number" value="15" min="1"></div>
+          <button class="action primary" id="gps-save">Save Location</button>
+        </div></div></section>
+        <section class="view" id="alerts"><div class="card"><div class="panel-head"><h2>Self Alerts</h2></div><div class="panel-body" id="alerts-body"><div class="empty"><b>No alerts scheduled</b><span>Create a timer from the extension popup.</span></div></div></div></section>
+      </div>
+    </main>
+  </div>
+  <script>
+    const titles={overview:'Workspace Overview',recording:'Journey Recording',coverage:'Coverage Map',inspector:'Element Inspector',gps:'Fake GPS Studio',alerts:'Self Alerts'};
+    let state={recording:{isRecording:false,recordedSteps:[]},inspected:null,alerts:[],fakeGps:null};
+    function showView(id){ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id)); document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id)); document.getElementById('page-title').textContent=titles[id]||titles.overview; location.hash=id; }
+    document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+    showView(location.hash.slice(1)||'overview');
+    function readChromeStatus(){ if(typeof chrome==='undefined'||!chrome.runtime?.sendMessage)return; chrome.runtime.sendMessage({type:'TESTALLY_GET_STATUS'},res=>{ if(!res)return; state={recording:res.recording||state.recording,inspected:res.inspected||null,alerts:res.alerts||[],fakeGps:res.fakeGps||null}; render(); });}
+    function renderSteps(container){ const steps=state.recording?.recordedSteps||[]; if(!steps.length){container.innerHTML='<div class="empty"><b>No steps captured yet</b><span>Start recording, then interact with the active webpage.</span></div>';return;} container.innerHTML='<table><thead><tr><th>#</th><th>Action</th><th>Element</th><th>Page</th></tr></thead><tbody>'+steps.map((s,i)=>'<tr><td>'+ (i+1)+'</td><td>'+escapeHtml(s.action||'click')+'</td><td>'+escapeHtml(s.accessibleName||s.selector||s.tagName||'-')+'</td><td>'+escapeHtml(s.pageTitle||s.pageUrl||'-')+'</td></tr>').join('')+'</tbody></table>'; }
+    function escapeHtml(v){ return String(v||'').replace(/[&<>"]/g,c=>c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;').replace(/'/g,'&#039;');}
+    function render(){ const steps=state.recording?.recordedSteps||[]; document.getElementById('step-count').textContent=steps.length; document.getElementById('inspector-count').textContent=state.inspected?'1':'—'; renderSteps(document.getElementById('steps-overview')); renderSteps(document.getElementById('recording-table')); const rec=Boolean(state.recording?.isRecording); ['record-btn','record-btn-2'].forEach(id=>{const b=document.getElementById(id);b.textContent=rec?'Stop Recording':'Start Recording';b.className='action '+(rec?'danger':'primary');}); if(state.inspected){const e=state.inspected;document.getElementById('inspector-body').innerHTML='<table><tbody>'+[['Tag',e.tagName],['Accessible name',e.accessibleName],['Selector',e.cssSelector],['XPath',e.xpathSuggestion],['Page',e.pageUrl],['Captured',e.timestamp]].map(r=>'<tr><th>'+escapeHtml(r[0])+'</th><td>'+escapeHtml(r[1])+'</td></tr>').join('')+'</tbody></table>'; }
+      const gps=state.fakeGps||{}; const lat=Number(gps.latitude||23.8103),lng=Number(gps.longitude||90.4125); document.getElementById('gps-label').value=gps.locationLabel||'Dhaka, Bangladesh'; document.getElementById('gps-lat').value=lat; document.getElementById('gps-lng').value=lng; document.getElementById('gps-accuracy').value=Number(gps.accuracy||15); const toggle=document.getElementById('gps-toggle');toggle.textContent=gps.enabled?'Disable GPS':'Enable GPS';toggle.className='action '+(gps.enabled?'danger':'primary'); if(state.alerts?.length){document.getElementById('alerts-body').innerHTML='<table><thead><tr><th>Alert</th><th>Time</th><th>Status</th></tr></thead><tbody>'+state.alerts.map(a=>'<tr><td>'+escapeHtml(a.title||a.message||'Self Alert')+'</td><td>'+escapeHtml(a.triggerAt?new Date(a.triggerAt).toLocaleString():'-')+'</td><td>'+escapeHtml(a.status||'scheduled')+'</td></tr>').join('')+'</tbody></table>';}}
+    function escape(v){return String(v||'');}
+    function setRecording(){state.recording={...state.recording,isRecording:!state.recording?.isRecording}; if(typeof chrome!=='undefined'&&chrome.runtime?.sendMessage)chrome.runtime.sendMessage({type:'TESTALLY_SET_RECORDING',isRecording:state.recording.isRecording});render();}
+    ['record-btn','record-btn-2'].forEach(id=>document.getElementById(id).addEventListener('click',setRecording));
+    document.getElementById('clear-steps').addEventListener('click',()=>{state.recording.recordedSteps=[];if(typeof chrome!=='undefined'&&chrome.storage?.local)chrome.storage.local.set({testally_recording_state:state.recording});render();});
+    document.getElementById('gps-save').addEventListener('click',()=>{const cfg={...(state.fakeGps||{}),enabled:true,locationLabel:document.getElementById('gps-label').value,latitude:Number(document.getElementById('gps-lat').value),longitude:Number(document.getElementById('gps-lng').value),accuracy:Number(document.getElementById('gps-accuracy').value),updatedAt:new Date().toISOString()};if(typeof chrome!=='undefined'&&chrome.storage?.local)chrome.storage.local.set({veripulse_fake_gps_v1:cfg});state.fakeGps=cfg;render();});
+    document.getElementById('gps-toggle').addEventListener('click',()=>{const cfg={...(state.fakeGps||{}),enabled:!(state.fakeGps&&state.fakeGps.enabled),locationLabel:document.getElementById('gps-label').value,latitude:Number(document.getElementById('gps-lat').value),longitude:Number(document.getElementById('gps-lng').value),accuracy:Number(document.getElementById('gps-accuracy').value),updatedAt:new Date().toISOString()};if(typeof chrome!=='undefined'&&chrome.storage?.local)chrome.storage.local.set({veripulse_fake_gps_v1:cfg});state.fakeGps=cfg;render();});
+    document.getElementById('scan-workspace').addEventListener('click',()=>{if(typeof chrome==='undefined'||!chrome.tabs?.query)return;chrome.tabs.query({active:true,currentWindow:true},tabs=>{const tab=tabs[0];if(!tab?.id)return;chrome.scripting.executeScript({target:{tabId:tab.id},files:['content.js']},()=>{chrome.tabs.sendMessage(tab.id,{type:'TESTALLY_SCAN_PAGE_ELEMENTS'},res=>{if(!res?.elements)return;state.coverage=res.elements;document.getElementById('coverage-count').textContent=res.elements.length;document.getElementById('coverage-body').innerHTML='<table><thead><tr><th>Control</th><th>Type</th><th>Selector</th><th>State</th></tr></thead><tbody>'+res.elements.map(e=>'<tr><td>'+escapeHtml(e.label||'-')+'</td><td>'+escapeHtml(e.controlType||'-')+'</td><td>'+escapeHtml(e.selector||'-')+'</td><td>'+escapeHtml(e.testState||'Untested')+'</td></tr>').join('')+'</tbody></table>';});});});});
+    document.getElementById('theme-btn').addEventListener('click',()=>{document.body.classList.toggle('dark-workspace');});
+    readChromeStatus();
+  </script>
 </body>
 </html>
