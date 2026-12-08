@@ -36,7 +36,7 @@ export const UI_COPY = {
     rbac: { en: 'Role Permissions', bn: 'রোল পারমিশন' },
     logic: { en: 'Business Rules', bn: 'বিজনেস রুলস' },
     content: { en: 'Content & Formulas', bn: 'কন্টেন্ট ও ফর্মুলা' },
-    visual: { en: 'Screen vs Image', bn: 'স্ক্রিন ও ইমেজ ম্যাচ' },
+    visual: { en: 'Image Data Compare', bn: 'দুই ছবির ডেটা তুলনা' },
     bugStudio: { en: 'Bug & Test Studio', bn: 'বাগ ও টেস্ট স্টুডিও' },
     coverage: { en: 'UI Coverage', bn: 'UI কভারেজ' },
     diagram: { en: 'Flowchart & Notices', bn: 'ফ্লোচার্ট ও নোটিশ' },

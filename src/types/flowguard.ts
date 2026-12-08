@@ -67,8 +67,36 @@ export interface RbacRule {
   selector: string;
   expected: DomVisibilityExpectation;
   customRuleLabel?: string;
+  permissionNote?: string;
   observed: DomObservedState;
   lastProbedAt: string | null;
+}
+
+export type PermissionAccessLevel =
+  | 'full'
+  | 'create'
+  | 'view'
+  | 'edit'
+  | 'delete'
+  | 'read_only'
+  | 'no_access';
+
+export type PermissionCheckStatus =
+  | 'not_checked'
+  | 'passed'
+  | 'failed'
+  | 'needs_review';
+
+export interface PermissionAccessCheck {
+  id: string;
+  role: string;
+  module: string;
+  submodule: string;
+  document: string;
+  accessLevel: PermissionAccessLevel;
+  status: PermissionCheckStatus;
+  note: string;
+  updatedAt: string;
 }
 
 export interface CustomTestRuleItem {
@@ -385,6 +413,7 @@ export interface ProjectWorkspace {
   activeEnvironment: EnvironmentName;
   flows: WorkflowFlow[];
   rbacRules: RbacRule[];
+  permissionAccessChecks?: PermissionAccessCheck[];
   customRoles?: string[];
   customTestRules?: CustomTestRuleSuite[];
   contentAssertions?: ContentAssertionRule[];

@@ -14,6 +14,9 @@
     "alarms",
     "notifications"
   ],
+  "host_permissions": [
+    "https://cdn.jsdelivr.net/*"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "VeriPulse QA",

@@ -1417,22 +1417,7 @@ export default function App() {
               )}
 
               {section === 'visual' && (
-                <VisualMatchView
-                  project={activeProject}
-                  lang={lang}
-                  screenshotConsentGranted={workspace.settings.screenshotConsentGranted}
-                  onGrantScreenshotConsent={() =>
-                    handleUpdateWorkspace({
-                      ...workspace,
-                      settings: {
-                        ...workspace.settings,
-                        screenshotConsentGranted: true,
-                      },
-                    })
-                  }
-                  onUpdateProject={handleUpdateProject}
-                  onNotify={notify}
-                />
+                <VisualMatchView lang={lang} />
               )}
 
               {section === 'bugStudio' && (
